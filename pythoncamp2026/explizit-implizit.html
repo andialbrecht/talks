@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explizit ist besser als implizit — außer ab der ersten Basisklasse</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Inter+Tight:wght@400;500&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css">
+
+<style>
+:root{
+  --ink:#16141F;
+  --ink-raised:#201C2C;
+  --paper:#EAE6DE;
+  --muted:#8A8399;
+  --marker:#8BD3DD;   /* der Marker: was den Modus umschaltet */
+  --effect:#F2C14E;   /* die Wirkung: was dadurch Bedeutung ändert */
+  --rule:#332E44;
+}
+
+.reveal{
+  font-family:"Inter Tight","Helvetica Neue",Arial,sans-serif;
+  font-size:26px;
+  color:var(--paper);
+}
+.reveal-viewport{ background:var(--ink); }
+
+/* ---------- Grundlayout einer Folie ---------- */
+.reveal .slides{ text-align:left; }
+.reveal .slides section{
+  height:100%;
+  padding:52px 76px 60px;
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.reveal .slides section.top{ justify-content:flex-start; }
+
+/* ---------- Typografie ---------- */
+.reveal h1,.reveal h2,.reveal h3{
+  font-family:"Bricolage Grotesque","Inter Tight",sans-serif;
+  color:var(--paper);
+  text-transform:none;
+  letter-spacing:-0.02em;
+  margin:0 0 .35em;
+  line-height:1.04;
+  text-wrap:balance;
+}
+.reveal h1{ font-size:2.5em; font-weight:800; }
+.reveal h2{ font-size:1.72em; font-weight:700; }
+.reveal h3{ font-size:1.12em; font-weight:700; }
+.reveal p{ margin:0 0 .7em; line-height:1.45; max-width:26em; }
+.reveal p.lead{ font-size:1.2em; max-width:22em; }
+.reveal strong{ color:var(--effect); font-weight:500; }
+.reveal em{ color:var(--marker); font-style:normal; }
+.reveal .dim{ color:var(--muted); }
+
+/* Eyebrow: kodiert den Teil der Session, nicht Dekoration */
+.eyebrow{
+  font-family:"JetBrains Mono",monospace;
+  font-size:.52em;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:2.2rem;
+  flex:0 0 auto;
+}
+.eyebrow b{ color:var(--marker); font-weight:400; }
+
+/* ---------- Code ---------- */
+.reveal pre{
+  font-family:"JetBrains Mono",monospace;
+  background:var(--ink-raised);
+  border:1px solid var(--rule);
+  border-radius:3px;
+  padding:.85em 1em;
+  margin:0;
+  box-shadow:none;
+  width:100%;
+  font-size:.5em;
+  line-height:1.55;
+  overflow:visible;
+}
+.reveal pre code{
+  display:block;
+  padding:0;
+  background:none;
+  color:var(--paper);
+  overflow:visible;
+  max-height:none;
+  white-space:pre;
+}
+.mk{ color:var(--marker); }              /* Marker */
+.ef{ color:var(--effect); }              /* Wirkung */
+.cm{ color:var(--muted); }               /* Kommentar */
+
+/* Code als alleiniger Folieninhalt — projektionsgroß */
+.reveal pre.hero-code{
+  font-size:1.05em;
+  line-height:1.7;
+  padding:1.1em 1.4em;
+  width:fit-content;
+  max-width:100%;
+}
+.reveal pre.mid{
+  font-size:.85em;
+  line-height:1.65;
+  padding:1em 1.3em;
+  width:fit-content;
+  max-width:100%;
+}
+.reveal pre.repl{
+  font-size:.8em;
+  line-height:1.75;
+  padding:1em 1.3em;
+  width:fit-content;
+  max-width:100%;
+}
+.repl .prompt{ color:var(--marker); }
+
+/* ---------- Slide 3: vier Mal dieselbe Zeile ---------- */
+.quad{ display:grid; grid-template-columns:1fr 1fr; gap:22px 26px; }
+.quad .cell{ display:flex; flex-direction:column; gap:10px; }
+.reveal .quad pre{ font-size:.78em; line-height:1.6; }
+.reveal .quad pre code{ white-space:normal; }
+.quad .ln{ display:block; white-space:pre; }
+.quad .cap{
+  font-family:"JetBrains Mono",monospace;
+  font-size:.62em; color:var(--muted); line-height:1.4;
+}
+
+/* Klassenkopf: Platzhalter wird zum echten Kopf, ohne Layoutsprung */
+.swap{ position:relative; display:inline-block; }
+.reveal .slides section .swap.fragment{ opacity:1; visibility:visible; }
+.swap .a{
+  position:absolute; left:0; top:0;
+  white-space:pre; color:var(--muted);
+  transition:opacity .25s ease;
+}
+.swap .b{ opacity:0; transition:opacity .25s ease; }
+.swap.visible .a{ opacity:0; }
+.swap.visible .b{ opacity:1; }
+
+/* Verworfene Frage — durchgestrichen stehen lassen */
+.struck{
+  color:var(--muted);
+  text-decoration:line-through;
+  text-decoration-thickness:.06em;
+  text-decoration-color:var(--muted);
+  display:inline-block;
+  margin-bottom:.1em;
+}
+
+/* ---------- Signature: Marker-Distanz-Leiter ---------- */
+.ladder{ display:flex; flex-direction:column; gap:18px; margin-top:.6rem; }
+.rung{
+  display:grid;
+  grid-template-columns:360px 1fr;
+  align-items:center;
+  gap:16px;
+}
+.rung .name{
+  font-family:"JetBrains Mono",monospace;
+  font-size:.8em;
+  color:var(--paper);
+}
+.rung .right{ display:flex; flex-direction:column; gap:6px; }
+.track{ display:flex; align-items:center; }
+.chip{
+  font-family:"JetBrains Mono",monospace;
+  font-size:.62em;
+  padding:5px 12px;
+  border-radius:2px;
+  white-space:nowrap;
+  flex:0 0 auto;
+}
+.chip.m{ background:rgba(139,211,221,.14); color:var(--marker); border:1px solid rgba(139,211,221,.4); }
+.chip.m.ghost{ background:none; color:var(--muted); border:1px dashed var(--rule); }
+.chip.e{ background:rgba(242,193,78,.13); color:var(--effect); border:1px solid rgba(242,193,78,.38); }
+.gap{
+  height:1px;
+  border-top:1px dashed var(--rule);
+  width:var(--d);
+  flex:0 0 auto;
+}
+.rung .dist{
+  font-family:"JetBrains Mono",monospace;
+  font-size:.58em; color:var(--muted); white-space:nowrap;
+}
+
+/* ---------- Drei gleichrangige Aussagen (Zwischenfazit) ---------- */
+.beats p, .beats h2{
+  font-family:"Bricolage Grotesque","Inter Tight",sans-serif;
+  font-size:1.45em;
+  font-weight:700;
+  line-height:1.15;
+  letter-spacing:-.02em;
+  color:var(--paper);
+  margin:0 0 .6em;
+  max-width:21em;
+}
+.beats h2{ margin-bottom:0; color:var(--effect); }
+
+/* Inline-Code im Fließtext */
+.reveal :not(pre) > code{
+  font-family:"JetBrains Mono",monospace;
+  font-size:.9em;
+  color:var(--paper);
+}
+/* Code-Zeile als eigene Zeile mitten im Satz */
+.reveal code.codeline{
+  display:block;
+  font-size:.88em;
+  color:var(--paper);
+  margin:.5em 0;
+}
+
+/* Offene Entscheidungen: Situation links, Frage rechts */
+.decisions{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:.5em 1.6em;
+  font-family:"JetBrains Mono",monospace;
+  font-size:.62em;
+  align-items:baseline;
+}
+.decisions .q{ color:var(--paper); white-space:nowrap; }
+.decisions .a{ color:var(--muted); }
+
+/* Kernaussage: Bedingung links, Urteil rechts */
+.verdict{
+  display:grid;
+  grid-template-columns:auto auto 1fr;
+  gap:.7em 1.3em;
+  align-items:baseline;
+  margin:1rem 0 1.4rem;
+}
+.verdict .cond{
+  font-family:"JetBrains Mono",monospace;
+  font-size:.68em; color:var(--muted); white-space:nowrap;
+}
+.verdict .arrow{ color:var(--rule); font-size:.68em; }
+.verdict .win{
+  font-family:"Bricolage Grotesque","Inter Tight",sans-serif;
+  font-weight:700; font-size:1.3em; letter-spacing:-.02em;
+  color:var(--paper);
+}
+.verdict .win.turn{ color:var(--effect); }
+
+/* ---------- Zwischenfazit Teil 2: gleiche Entfernung, zwei Urteile ---------- */
+.verdicts{ display:flex; flex-direction:column; gap:1.7em; margin:1.3rem 0 0; }
+.bridge{
+  height:3px;
+  width:var(--d);
+  flex:0 0 auto;
+  border-radius:2px;
+  background:linear-gradient(90deg,var(--marker),var(--effect));
+}
+.vlabel{
+  font-family:"JetBrains Mono",monospace;
+  font-size:.6em;
+  color:var(--muted);
+  margin-top:.7em;
+  line-height:1.55;
+}
+.vlabel b{ color:var(--effect); font-weight:400; }
+
+/* ---------- Zweispalter ---------- */
+.cols{ display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:start; }
+.cols.narrow{ grid-template-columns:1.05fr .95fr; }
+
+/* ---------- Listen ---------- */
+.reveal ul{ margin:0; padding-left:1.1em; max-width:24em; }
+.reveal li{ margin-bottom:.5em; line-height:1.4; }
+.reveal li::marker{ color:var(--rule); }
+
+/* ---------- Karten für Kriterien ---------- */
+.card{
+  border-left:2px solid var(--rule);
+  padding:.15em 0 .15em 1em;
+  margin-bottom:1em;
+  max-width:30em;
+}
+.card h3{ margin-bottom:.15em; }
+.card p{ margin:0; color:var(--muted); font-size:.86em; }
+
+/* ---------- Rechenblock ---------- */
+.calc{ display:flex; flex-direction:column; gap:1.1em; margin:.9rem 0 1.5rem; }
+.calc .f{
+  font-family:"JetBrains Mono",monospace;
+  font-size:1.05em;
+  color:var(--paper);
+  line-height:1.3;
+}
+.calc .note{
+  font-family:"JetBrains Mono",monospace;
+  font-size:.58em;
+  color:var(--muted);
+  margin-top:.5em;
+}
+.calc .op{ color:var(--muted); }
+
+/* ---------- Titel- und Schlussfolie ---------- */
+.kicker{
+  font-family:"JetBrains Mono",monospace;
+  font-size:.5em; color:var(--marker);
+  letter-spacing:.14em; text-transform:uppercase; margin-bottom:1.4rem;
+}
+.byline{
+  font-family:"JetBrains Mono",monospace;
+  font-size:.46em; color:var(--muted); margin-top:2rem;
+}
+.punch{
+  font-family:"Bricolage Grotesque",sans-serif;
+  font-size:1.5em; font-weight:700; line-height:1.15;
+  color:var(--effect); max-width:20em; letter-spacing:-.02em;
+}
+
+/* ---------- Fortschritt / Nummern ---------- */
+.reveal .slide-number{
+  font-family:"JetBrains Mono",monospace;
+  background:none; color:var(--rule); font-size:16px; right:26px; bottom:18px;
+}
+.reveal .progress{ color:var(--marker); height:2px; }
+.reveal .controls{ color:var(--rule); }
+
+@media (max-width:700px){
+  .quad,.cols{ grid-template-columns:1fr; }
+  .rung{ grid-template-columns:1fr; }
+}
+@media (prefers-reduced-motion:reduce){
+  .reveal .slides section{ transition:none !important; }
+}
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- 1 ────────────────────────────────────────── -->
+<section data-transition="fade">
+  <div class="eyebrow">Kaltstart</div>
+  <pre class="hero-code"><code>class Rechnung(models.Model):
+    <span class="mk">nummer = models.CharField(max_length=32)</span>
+    <span class="mk">datum  = models.DateField()</span></code></pre>
+  <aside class="notes">
+    NICHTS VORLESEN. Die Folie zeigt nur das Ding — die Geschichte kommt von dir.
+
+    Ein Azubi sitzt an einem Django-Model und versteht es nicht. Ich erkläre ihm
+    Querysets. Ich erkläre ihm Migrationen. Es hilft nichts, und mir ist nicht klar,
+    was er da gerade nicht versteht.
+
+    Bis mir dämmert: Er hat nicht das Framework nicht verstanden. Er hat nicht gesehen,
+    dass da überhaupt etwas zu verstehen ist. Für ihn waren das drei harmlose Zeilen.
+
+    Der Kontrapunkt ist, dass hinter mir währenddessen genau diese drei harmlosen
+    Zeilen stehen. Nicht wegklicken, bevor der Satz zu Ende ist.
+  </aside>
+</section>
+
+<!-- 2 ────────────────────────────────────────── -->
+<section data-transition="fade">
+  <div class="kicker">Python Barcamp Leipzig</div>
+  <h1>Explizit ist besser<br>als implizit<span style="color:var(--effect)">?</span></h1>
+  <p class="lead" style="color:var(--effect);margin-top:.2em">Außer ab der ersten Basisklasse.</p>
+  <div class="byline">30 Minuten · Diskussion erwünscht · widersprecht früh</div>
+  <aside class="notes">
+    Kurz: wer nutzt Pydantic, Django, SQLAlchemy? Hände hoch. Danach nie wieder auf
+    „Magie ist schlecht" einschwenken — darum geht es ausdrücklich nicht.
+  </aside>
+</section>
+
+<!-- 3 ────────────────────────────────────────── -->
+<section class="top">
+  <div class="eyebrow"><b>Teil 1</b> — Das Bild</div>
+  <h2>Vier Mal dieselbe Zeile</h2>
+  <div class="quad">
+
+    <div class="cell">
+      <pre><code><span class="ln">&nbsp;</span><span class="ln"><span class="swap fragment" data-fragment-index="1"><span class="a">class ???:</span><span class="b">class Rechnung(<span class="mk">BaseModel</span>):</span></span></span><span class="ln">    nummer: str = ""</span></code></pre>
+      <div class="cap fragment" data-fragment-index="2">→ validiertes Feld, Default pro Instanz</div>
+    </div>
+
+    <div class="cell">
+      <pre><code><span class="ln"><span class="swap fragment" data-fragment-index="1"><span class="a">&nbsp;</span><span class="b"><span class="mk">@dataclass</span></span></span></span><span class="ln"><span class="swap fragment" data-fragment-index="1"><span class="a">class ???:</span><span class="b">class Rechnung:</span></span></span><span class="ln">    nummer: str = ""</span></code></pre>
+      <div class="cap fragment" data-fragment-index="2">→ Parameter im generierten <code>__init__</code></div>
+    </div>
+
+    <div class="cell">
+      <pre><code><span class="ln">&nbsp;</span><span class="ln"><span class="swap fragment" data-fragment-index="1"><span class="a">class ???:</span><span class="b">class Rechnung(<span class="mk">NamedTuple</span>):</span></span></span><span class="ln">    nummer: str = ""</span></code></pre>
+      <div class="cap fragment" data-fragment-index="2">→ Tuple-Feld an Position 0, unveränderlich</div>
+    </div>
+
+    <div class="cell">
+      <pre><code><span class="ln">&nbsp;</span><span class="ln"><span class="swap fragment" data-fragment-index="1"><span class="a">class ???:</span><span class="b">class Rechnung:</span></span></span><span class="ln">    nummer: str = ""</span></code></pre>
+      <div class="cap fragment" data-fragment-index="2">→ ein Objekt, geteilt von allen Instanzen</div>
+    </div>
+
+  </div>
+  <aside class="notes">
+    ZEITFRESSER — plane 4 Minuten, nicht 2. Erst raten lassen, bevor du die Köpfe
+    aufdeckst: Was passiert bei Zuweisung? Geteilt oder pro Instanz? Was kommt bei
+    Rechnung() heraus?
+
+    Wenn Profis danebenliegen: nicht triumphieren. Der Punkt ist, dass es ohne den
+    Klassenkopf schlicht nicht entscheidbar IST. Das ist kein Quiz, das ist ein Beweis.
+
+    Nachschlag, falls der Raum warm ist: Schreibt statt str mal
+        tags: list = []
+    Dann ist dieselbe Zeile in einem Fall ein geteilter Zustand über alle Instanzen,
+    in einem anderen ein ValueError schon bei der Klassendefinition
+    ("mutable default ... use default_factory"). Gleiche Zeile, und eine der vier
+    Varianten startet nicht mal.
+  </aside>
+</section>
+
+<!-- 4 ────────────────────────────────────────── -->
+<section class="top">
+  <div class="eyebrow"><b>Teil 1</b> — Das Bild</div>
+  <h2>Die Bedeutung steht nicht in der Zeile.</h2>
+  <pre class="repl"><code><span class="prompt">&gt;&gt;&gt;</span> Rechnung.model_fields
+{'nummer': FieldInfo(annotation=str, required=False, default='')}
+
+<span class="prompt">&gt;&gt;&gt;</span> dataclasses.fields(Rechnung)
+(Field(name='nummer', type=str, default='', ...),)
+
+<span class="prompt">&gt;&gt;&gt;</span> Rechnung._fields, Rechnung._field_defaults
+(('nummer',), {'nummer': ''})</code></pre>
+  <p class="lead fragment" style="color:var(--effect);margin-top:1.4rem">
+    Herausfinden könnt ihr es. Nur nicht durch Lesen.</p>
+  <aside class="notes">
+    Der Punkt von Folie 3 war nicht „da fehlt Information". Alles steht da, jedes Token
+    ist lesbar. Die Information steht nur woanders — und wie weit woanders, das ist
+    gleich Folie 6.
+
+    Nebenbefund, wenn du ihn brauchst: drei Bibliotheken, drei völlig verschiedene
+    Introspektions-APIs. Selbst das Nachschauen spricht Dialekt.
+
+    Der Einwand, der kommen wird: „Meine IDE zeigt mir das doch." Antwort: Deine IDE
+    liest es auch nicht — PyCharm hat ein eigenes Pydantic-Plugin. Das Werkzeug musste
+    den Dialekt genauso lernen wie der Azubi. Das ist kein Gegenargument, das ist der
+    Beweis.
+  </aside>
+</section>
+
+<!-- 5 ────────────────────────────────────────── -->
+<section>
+  <div class="eyebrow"><b>Teil 1</b> — Zwischenfazit</div>
+  <div class="beats">
+    <p>Die Zeile ist explizit. Jedes Token lesbar.</p>
+    <p>Die Bedeutung steht trotzdem woanders.</p>
+    <h2>Wie weit ist das „Woanders" weg?</h2>
+  </div>
+  <aside class="notes">
+    Kurz durchatmen. Die zwei grauen Zeilen sind Wiederholung — nicht vorlesen, nur
+    stehen lassen, während du sie in einem Satz zusammenfasst.
+
+    Die Frage unten ist die Überleitung. „Woanders" ist ein Ort, aber nicht immer
+    derselbe: mal direkt daneben, mal in einem Paket, das ihr nie importiert habt.
+    Genau das misst die nächste Folie.
+
+    Anmerkung an dich: „Dialekt" kommt jetzt nicht mehr hier, sondern eröffnet Teil 3 —
+    da ist es ein Sprach-Argument und trägt die Amortisationsrechnung.
+  </aside>
+</section>
+
+<!-- 6 ── SIGNATURE ───────────────────────────── -->
+<section class="top">
+  <div class="eyebrow"><b>Teil 1</b> — Das Bild</div>
+  <h2><span class="struck">Wo ist das „Woanders"?</span><br>Wie weit ist der <em>Marker</em> von der <strong>Wirkung</strong> entfernt?</h2>
+  <div class="ladder">
+    <div class="rung fragment">
+      <div class="name">@property, @lru_cache</div>
+      <div class="right">
+        <div class="track"><span class="chip m">Marker</span><span class="gap" style="--d:12px"></span><span class="chip e">Wirkung</span></div>
+        <div class="dist">sitzt direkt auf dem Ding</div>
+      </div>
+    </div>
+    <div class="rung fragment">
+      <div class="name">BaseModel, models.Model</div>
+      <div class="right">
+        <div class="track"><span class="chip m">Marker</span><span class="gap" style="--d:130px"></span><span class="chip e">Wirkung</span></div>
+        <div class="dist">ein Marker, den ihr auf Anhieb als einen erkennt</div>
+      </div>
+    </div>
+    <div class="rung fragment">
+      <div class="name">__init_subclass__, Mixins</div>
+      <div class="right">
+        <div class="track"><span class="chip m">Marker</span><span class="gap" style="--d:260px"></span><span class="chip e">Wirkung</span></div>
+        <div class="dist">derselbe Mechanismus — nur ohne Namen, den jemand kennt</div>
+      </div>
+    </div>
+    <div class="rung fragment">
+      <div class="name">pytest-Fixtures</div>
+      <div class="right">
+        <div class="track"><span class="chip m">Marker</span><span class="gap" style="--d:380px"></span><span class="chip e">Wirkung</span></div>
+        <div class="dist">nur ein Name — Auflösung über Dateigrenzen</div>
+      </div>
+    </div>
+    <div class="rung fragment">
+      <div class="name">OTEL-Auto-Instrumentierung</div>
+      <div class="right">
+        <div class="track"><span class="chip m ghost">kein Marker</span><span class="gap" style="--d:480px"></span><span class="chip e">Wirkung</span></div>
+        <div class="dist">Code, den ihr nie importiert habt</div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    Der heimliche rote Faden der ganzen Session. Einzeln aufdecken, bei jeder Stufe
+    kurz Luft lassen.
+
+    Zur Überschrift: Die durchgestrichene Frage ist die von Folie 5 — „wo" ist die
+    naheliegende und die unbrauchbare Frage. Der Ort allein sagt nichts, die Strecke
+    dorthin ist das, was ihr im Alltag bezahlt.
+
+    Marker und Wirkung sind ab hier die beiden Farben des Decks: Cyan ist immer das,
+    was umschaltet, Ocker immer das, was dadurch anders bedeutet.
+
+    WICHTIG: Sprosse 2 und 3 sind derselbe Mechanismus — BaseModel IST eine Metaklasse
+    (ModelMetaclass), models.Model auch (ModelBase). Das steht bewusst auf der Folie.
+    Sag es selbst, bevor es jemand als Einwand bringt: Der Unterschied ist nicht der
+    Mechanismus, sondern ob der Marker sich als Marker zu erkennen gibt.
+
+    Genau das war der Azubi. Er hat den Marker gesehen. Er hat ihn nicht als Marker
+    gelesen.
+
+    Nicht ausweiten auf „Framework vs. selbstgebaut" — ob sich das Lernen lohnt, ist
+    die Amortisationsfrage und gehört in Teil 3.
+
+    Die letzte Zeile braucht keinen Kommentar — Code, den niemand im Raum geschrieben
+    hat, verändert zur Importzeit euer Verhalten.
+  </aside>
+</section>
+
+<!-- 7 ────────────────────────────────────────── -->
+<section class="top">
+  <div class="eyebrow"><b>Teil 2</b> — Der Mechanismus</div>
+  <h2>Wir bauen Pydantic nach</h2>
+  <div class="cols">
+    <pre><code><span class="cm"># Descriptor: hier sitzt die Validierung</span>
+class Field:
+    def __init__(self, typ):
+        self.typ = typ
+
+    def <span class="mk">__set_name__</span>(self, owner, name):
+        self.slot = "_" + name
+
+    def <span class="mk">__get__</span>(self, obj, owner=None):
+        return self if obj is None \
+            else getattr(obj, self.slot)
+
+    def <span class="mk">__set__</span>(self, obj, value):
+        if not isinstance(value, self.typ):
+            raise TypeError(
+                f"{self.slot[1:]}: "
+                f"{self.typ.__name__} erwartet")
+        setattr(obj, self.slot, value)</code></pre>
+    <pre><code><span class="cm"># Basisklasse: verdrahtet Annotationen</span>
+class Model:
+    def <span class="mk">__init_subclass__</span>(cls, **kw):
+        super().__init_subclass__(**kw)
+        anns = cls.__dict__.get(
+            "__annotations__", {})
+        for name, typ in anns.items():
+            field = Field(typ)
+            <span class="ef">field.__set_name__(cls, name)</span>
+            setattr(cls, name, field)
+
+    def __init__(self, **kw):
+        for name, value in kw.items():
+            setattr(self, name, value)
+
+
+<span class="cm"># und damit funktioniert:</span>
+class User(Model):
+    name: str
+    age: int</code></pre>
+  </div>
+  <aside class="notes">
+    DIESE FOLIE IST BACKUP. Sie ist absichtlich zu dicht — Blick zum Beamer,
+    "yo, das kann keiner lesen", Lacher abwarten. Dann einsammeln: genau das ist die
+    These. Zu viel Bedeutung auf zu wenig sichtbarer Fläche.
+
+    Danach rüber in den Editor. Wenn Beamer, Editor oder Nerven streiken: hierher
+    zurück, die Folie trägt es auch allein.
+
+    TIPPREIHENFOLGE fürs Live-Coding:
+    1. Field mit __init__ und __set__ (Validierung), noch ohne __set_name__.
+       Slot-Name erstmal hart als self.slot = "_wert" oder Ähnliches.
+    2. Model mit __init_subclass__: Annotationen lesen, Field setzen.
+    3. class User(Model) mit name: str — laufen lassen, freuen.
+    4. Jetzt __set_name__ einbauen und den Aufruf im __init_subclass__ WEGLASSEN.
+       Ergebnis:
+           AttributeError: 'Field' object has no attribute 'slot'
+       Und zwar erst bei der ersten Zuweisung, nicht bei der Klassendefinition.
+       Der Fehler tritt weit weg von seiner Ursache auf — das ist Folie 6 im Kleinen,
+       diesmal im Fehlerbild. Kurz stehen lassen, bevor du es reparierst.
+    5. field.__set_name__(cls, name) ergänzen. Erklären warum: Python ruft den Hook nur
+       beim Bau des Klassenkörpers auf, hier existiert die Klasse längst.
+
+    Zweite Feinheit, nur wenn Zeit und Publikum warm sind:
+    cls.__dict__.get("__annotations__") statt cls.__annotations__, sonst erbst du die
+    Annotationen der Elternklasse.
+  </aside>
+</section>
+
+<!-- 8 ────────────────────────────────────────── -->
+<section>
+  <div class="eyebrow"><b>Teil 2</b> — Der Mechanismus</div>
+  <h1>Das war's.</h1>
+  <p class="lead dim">24 Zeilen. Kein Hexenwerk.</p>
+  <aside class="notes">
+    Kurz stehen lassen. Diese Folie ist eine Pause, kein Inhalt.
+  </aside>
+</section>
+
+<!-- 9 ────────────────────────────────────────── -->
+<section class="top">
+  <div class="eyebrow"><b>Teil 2</b> — Von Mechanismus zu Bedeutung</div>
+  <h2>Ab hier kommt kein Mechanismus mehr.<br><span style="color:var(--effect)">Ab hier kommen Entscheidungen.</span></h2>
+  <p class="dim" style="margin:1.1rem 0 .9rem;font-size:.85em">
+    Was unsere 24 Zeilen offen lassen:</p>
+  <div class="decisions">
+    <span class="q">nummer nie gesetzt</span>
+    <span class="a">Fehler beim Lesen? None? Default?</span>
+    <span class="q">age=True bei int</span>
+    <span class="a">bool ist int-Subklasse — erlauben oder ablehnen?</span>
+    <span class="q">zahl="5" bei int</span>
+    <span class="a">konvertieren oder zurückweisen?</span>
+    <span class="q">Zuweisung nach dem Konstruktor</span>
+    <span class="a">nochmal prüfen oder durchlassen?</span>
+    <span class="q">Unterklasse von User</span>
+    <span class="a">erbt sie die Felder? (unsere Version: nein)</span>
+    <span class="q">Objekt wieder rausschreiben</span>
+    <span class="a">welcher Typ kommt zurück?</span>
+  </div>
+  <p style="margin-top:1.3rem;max-width:34em">Erst die Summe dieser Antworten gibt<code class="codeline">nummer: str = ""</code>eine <strong>einheitliche Bedeutung</strong>.</p>
+  <aside class="notes">
+    Kein Vorwurf an den Raum — die Liste ist eine Einladung. Genau diese Fragen habt
+    ihr im Editor gerade produziert, ohne sie zu beantworten. Das ist normal, das ist
+    der Punkt.
+
+    Ebene 1: Für konsistentes Verhalten braucht es noch ein Vielfaches der 24 Zeilen.
+    Aber das sind keine Mechanismen mehr, das sind Entscheidungen.
+
+    Ebene 2: Was heißt hier eigentlich „konsistent"? Es heißt, dass die Implementierung
+    der Syntax EINE Bedeutungsebene gibt. Ein Antwortsatz auf diese Liste — und
+    dadurch bedeutet nummer: str = "" innerhalb dieser Bibliothek überall dasselbe.
+
+    Und damit zurück zu Folie 3: Die vier Kästen vom Anfang waren nicht vier
+    Mechanismen. Sie waren vier verschiedene Antwortsätze auf genau diese Liste.
+    Wenn du magst, hier kurz zurückblättern.
+
+    Überleitung zu Teil 3: Wer lernt so einen Antwortsatz — und wie oft lohnt sich das?
+  </aside>
+</section>
+
+<!-- 10 ───────────────────────────────────────── -->
+<section class="top">
+  <div class="eyebrow"><b>Teil 2</b> — Der Mechanismus</div>
+  <h2>Das andere Ende der Leiter</h2>
+  <pre class="mid"><code><span class="mk">$ opentelemetry-instrument python app.py</span>
+
+<span class="cm"># lädt beim Start die installierten Instrumentierungen.
+# eine davon tut sinngemäß das hier:</span>
+
+import wrapt, requests
+
+def _traced(wrapped, instance, args, kwargs):
+    with tracer.start_as_current_span("HTTP " + args[0]):
+        return <span class="ef">wrapped(*args, **kwargs)</span>
+
+wrapt.wrap_function_wrapper(requests, "get", _traced)</code></pre>
+  <p class="dim" style="margin-top:1rem">Der Marker ist nicht verschwunden.
+  Er ist aus dem Code <strong>in den Startbefehl</strong> gewandert …
+  oder als Import an <span style="color:var(--paper)">irgendeiner</span> Stelle im Code.</p>
+  <aside class="notes">
+    Atempause. Kurz halten, das ist eine Illustration, keine OTEL-Einführung.
+
+    WICHTIG, nachgeprüft: Ein installiertes Paket instrumentiert NICHTS. Ausgelöst wird
+    es durch den Startbefehl. opentelemetry-instrument setzt PYTHONPATH auf ein
+    Verzeichnis mit einer sitecustomize.py; die importiert Python beim Interpreterstart
+    von selbst, und darin steht nur initialize(). Erst das lädt die Instrumentoren über
+    Entry Points. Alternative wäre der explizite Weg:
+    RequestsInstrumentor().instrument().
+
+    Die wrapt-Verwendung ist ebenfalls nachgeprüft: wrap_function_wrapper(target, name,
+    wrapper), Wrapper-Signatur (wrapped, instance, args, kwargs). Danach ist
+    requests.get modulweit ersetzt, ohne dass die Aufrufstelle anders aussieht.
+
+    Falls jemand pingelig ist: args[0] setzt einen positionalen Aufruf voraus. Bei
+    requests.get(url="...") steckt die URL in kwargs. Bewusst vereinfacht.
+
+    Der Punkt: Der Marker ist nicht weg, er ist nur nicht mehr im Repo. Er steht im
+    Dockerfile, in der Systemd-Unit, im Procfile. Wer den Code liest, sieht ihn nie.
+  </aside>
+</section>
+
+<!-- 11 ── Zwischenfazit Teil 2 ────────────────── -->
+<section class="top">
+  <div class="eyebrow"><b>Teil 2</b> — Zwischenfazit</div>
+  <h2>Dieselbe Entfernung. Zwei Urteile.</h2>
+  <p class="dim" style="font-size:.85em;margin-top:.4rem">
+    Aus 24 Zeilen wird ein Meta-Gebilde. Was dabei entsteht, ist keine Sammlung von
+    Funktionen — es ist eine Bedeutungsebene.</p>
+  <div class="verdicts">
+    <div>
+      <div class="track"><span class="chip m">Marker</span><span class="bridge" style="--d:300px"></span><span class="chip e">Wirkung</span></div>
+      <div class="vlabel">Bedeutungsebene konsistent und verlässlich<br><b>implizit gewinnt</b></div>
+    </div>
+    <div>
+      <div class="track"><span class="chip m">Marker</span><span class="gap" style="--d:300px"></span><span class="chip e">Wirkung</span></div>
+      <div class="vlabel">Bedeutungsebene lückenhaft oder überraschend<br><b>explizit gewinnt</b></div>
+    </div>
+  </div>
+  <aside class="notes">
+    Der wichtigste Zeigefinger der Session: Die Entfernung ist in beiden Zeilen GLEICH.
+    Nur das dazwischen unterscheidet sich. Sag das laut, sonst sieht es niemand.
+
+    Damit korrigierst du auch Folie 6 rückwirkend: Entfernung allein war nie das
+    Problem. Entfernung mal Unzuverlässigkeit ist der Preis. Deshalb ist bei Pydantic
+    eine große Entfernung bezahlbar und bei einer eigenen Basisklasse schon eine kleine
+    teuer.
+
+    Und damit weg von der Python-Ebene. Descriptors, __init_subclass__, wrapt — das war
+    Handwerk. Ab hier geht es nur noch um die Bedeutungsebene, die daraus entsteht.
+  </aside>
+</section>
+
+<!-- 12 ── Kernaussage ─────────────────────────── -->
+<section>
+  <div class="eyebrow"><b>Kernaussage</b></div>
+  <h2>„Explizit ist besser als implizit"<br>gilt, solange es keine verlässliche<br>Bedeutungsebene gibt.</h2>
+  <p class="lead" style="color:var(--effect);font-size:1.45em;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;letter-spacing:-.02em;margin-top:1.4rem">
+    Wo es eine gibt, gewinnt implizit.</p>
+  <p class="dim" style="margin-top:2.2rem;font-size:.85em">
+    Bleibt eine Frage: Wann lohnt es sich, selbst eine zu bauen?</p>
+  <aside class="notes">
+    Das ist der Talk. Wenn sie nur einen Satz mitnehmen, dann diesen.
+
+    Langsam. Erst die Überschrift, Pause, dann den ockerfarbenen Satz. Nicht erklären —
+    Folie 3 bis 11 waren die Erklärung.
+
+    Der Zen-Satz ist damit nicht widerlegt, sondern eingeordnet: Er ist die richtige
+    Voreinstellung für den Normalfall, in dem es keine verlässliche Bedeutungsebene
+    gibt. Genau deshalb hat der Titel ein Fragezeichen und kein Ausrufezeichen.
+
+    Die letzte graue Zeile ist die Überleitung. Teil 3 ist ab hier ein Addendum, kein
+    neuer Hauptteil — sag das ruhig, dann weiß der Raum, dass die Pointe schon gefallen
+    ist und die Diskussion offen steht.
+  </aside>
+</section>
+
+<!-- 13 ───────────────────────────────────────── -->
+<section>
+  <div class="eyebrow"><b>Teil 2</b> — Zwischenfazit</div>
+  <div class="beats">
+    <p>Aus 24 Zeilen wird ein Meta-Gebilde.</p>
+    <p>Zusammen hält es keine Technik, sondern eine konsistente Bedeutungsebene.</p>
+    <h2>Sie ist der Preis für die Entfernung.</h2>
+  </div>
+  <p class="dim" style="margin-top:1.6rem;max-width:32em">Pydantic darf weit weg vom
+  Attribut stehen — weil <code>nummer: str = ""</code> dort überall dasselbe bedeutet.</p>
+  <aside class="notes">
+    Hier den Fokus wegschieben von der Python-Ebene. Der Mechanismus war der einfache
+    Teil, und er wächst konsequent durchdacht zu etwas ziemlich Komplexem. Aber das
+    Komplexe ist nicht die Technik — es ist die Bedeutungsebene, die dabei entsteht.
+
+    Rückgriff auf Folie 6: Entfernung ist nicht per se schlecht. Sie ist teuer. Und
+    bezahlt wird sie mit Verlässlichkeit. Wer weit weg sitzt, muss dafür überall
+    dasselbe bedeuten.
+  </aside>
+</section>
+
+<!-- 12 ───────────────────────────────────────── -->
+<section>
+  <div class="eyebrow"><b>Teil 2</b> — Kernaussage</div>
+  <h2>Der Zen-Satz hat eine Bedingung.</h2>
+  <div class="verdict">
+    <span class="cond">Bedeutungsebene unrund</span>
+    <span class="arrow">→</span>
+    <span class="win">explizit gewinnt</span>
+    <span class="cond">Bedeutungsebene stabil</span>
+    <span class="arrow">→</span>
+    <span class="win turn">implizit gewinnt</span>
+  </div>
+  <p class="dim" style="max-width:32em">Ohne verlässliche Bedeutungsebene hält nur
+  Explizitheit den Code lesbar und wartbar. Mit ihr wird Explizitheit zu Lärm.</p>
+  <aside class="notes">
+    DAS IST DIE KERNAUSSAGE DES TALKS. Langsam, und danach eine Pause aushalten.
+
+    Zurückbinden an den Titel von Folie 2: Das Fragezeichen war keine Koketterie. Der
+    Zen-Satz gilt — unter einer Bedingung. Fehlt die konsistente Bedeutungsebene, ist
+    explizit besser, weil sonst niemand den Code versteht oder wartet. Ist sie da und
+    verlässlich, gewinnt implizit, weil Explizitheit dann nur noch Wiederholung ist.
+
+    Wenn jemand widerspricht: gut. Das ist die Stelle, an der sich die Diskussion
+    lohnt, nicht bei den Mechanismen.
+
+    Überleitung zu Teil 3: Bleibt die Frage, wann sich so eine Ebene überhaupt bauen
+    lässt — und für wen. Teil 3 ist das Addendum dazu, nicht die Botschaft.
+  </aside>
+</section>
+
+<!-- 13 ───────────────────────────────────────── -->
+<section class="top">
+  <div class="eyebrow"><b>Teil 3</b> — Wann macht man das</div>
+  <h2>Die Amortisationsrechnung</h2>
+  <div class="calc">
+    <div>
+      <div class="f">Kosten <span class="op">=</span> Lernaufwand <span class="op">×</span> Anzahl Leser</div>
+      <div class="note">einmalig pro Mensch — nicht pro Aufrufstelle</div>
+    </div>
+    <div>
+      <div class="f">Nutzen <span class="op">=</span> Ersparnis <span class="op">×</span> Anzahl Verwendungen</div>
+      <div class="note">skaliert mit der Größe eures Codes</div>
+    </div>
+  </div>
+  <p class="lead" style="color:var(--effect)">Die Rechnung geht auch für einen eigenen
+  Dialekt auf — wenn ihr ihn oft genug benutzt.</p>
+  <p class="dim">Der Unterschied steckt im <span style="color:var(--paper)">Lernaufwand</span>.
+  Wer Pydantic einmal verstanden hat, versteht es überall: in jedem Repo, jedem Blogpost,
+  jeder Firma.</p>
+  <aside class="notes">
+    Nimm den Einwand vorweg, er kommt sonst aus dem Raum: „Wenn ich meine Basisklasse
+    300-mal verwende, lohnt sie sich doch." Stimmt. Rechne es ruhig laut vor:
+    300 Verwendungen gegen vier Leser — selbst bei zwanzigfachem Lernaufwand steht
+    300 gegen 80. Der Hausdialekt gewinnt.
+
+    Deshalb steht auf dieser Folie NICHT „also entscheidet Reichweite". Das folgt aus
+    der Formel nicht. Wer das behauptet, wird zu Recht zerlegt.
+
+    Der Hebel ist eine einzelne Größe: der Lernaufwand pro Leser. Bei Pydantic ist der
+    für die meisten längst bezahlt, bevor sie euer Repo aufmachen. Bei eurem
+    BaseEntity ist er jedes Mal voll fällig.
+
+    Genau das ist Folie 12. Hier nur die Rechnung sauber hinstellen und die Frage offen
+    lassen.
+  </aside>
+</section>
+
+<!-- 12 ───────────────────────────────────────── -->
+<section>
+  <div class="eyebrow"><b>Teil 3</b> — Wann macht man das</div>
+  <h2>Und dann gibt es euer <code>BaseEntity</code>.</h2>
+  <p>Gelesen: achtmal. Von vier Leuten. Zwei davon haben die Firma verlassen.</p>
+  <p class="dim">Gleiche Lesekosten wie Django. Keine Doku, kein Stack-Overflow-Treffer,
+  kein zweiter Muttersprachler.</p>
+  <p class="lead" style="margin-top:1rem"><strong>Gleiche Aufladung. Keine Amortisation.</strong></p>
+  <aside class="notes">
+    Hier die Klappe halten. Ernsthaft — nach dem letzten Satz nichts sagen. Im Raum hat
+    das jeder schon gebaut, die Diskussion startet von selbst.
+    Wenn die Zeit knapp wird: Folie 13 überspringen und die Diskussion hier laufen lassen.
+  </aside>
+</section>
+
+<!-- 13 ───────────────────────────────────────── -->
+<section class="top">
+  <div class="eyebrow"><b>Teil 3</b> — Wann macht man das</div>
+  <h2>Es gibt eine Gegenbewegung</h2>
+  <div class="cols" style="margin-top:.4rem">
+    <pre><code><span class="cm"># SQLAlchemy 1.x</span>
+class User(Base):
+    name = Column(String)
+
+<span class="cm"># SQLAlchemy 2.0</span>
+class User(Base):
+    name: <span class="mk">Mapped[str]</span></code></pre>
+    <pre><code><span class="cm"># Pydantic, nackt</span>
+class User(BaseModel):
+    age: int
+
+<span class="cm"># Pydantic, markiert</span>
+class User(BaseModel):
+    age: int = <span class="mk">Field(ge=0)</span></code></pre>
+  </div>
+  <p style="margin-top:1.2rem">Der Marker wandert zurück <em>ans Attribut</em>.</p>
+  <p class="lead"><strong>Rettung — oder nur mehr Zeremonie?</strong></p>
+  <aside class="notes">
+    Diskussionsöffner, keine These. Ehrliche Gegenposition, die kommen wird:
+    Mapped[str] ist auch nur ein Marker, den man kennen muss — er ist nur näher dran.
+  </aside>
+</section>
+
+<!-- 14 ───────────────────────────────────────── -->
+<section>
+  <div class="eyebrow"><b>Teil 3</b> — Wann macht man das</div>
+  <div class="card">
+    <h3>Ein Dialekt lohnt sich, wenn …</h3>
+    <p style="color:var(--paper);font-size:1em;margin-top:.5em">
+      … er ein echtes <strong>Domänenkonzept</strong> kodiert,<br>
+      … das <strong>dreistellig oft</strong> vorkommt,<br>
+      … und in <strong>fünf Minuten an einer Stelle</strong> lernbar ist.</p>
+  </div>
+  <p class="dim">Alles andere ist eine Funktion, die sich als Sprache verkleidet hat.</p>
+  <div class="punch fragment" style="margin-top:1.6rem">Benutzt Pydantic.<br>Schreibt kein Pydantic.</div>
+  <aside class="notes">
+    Letzten Satz erst aufdecken, wenn er gesagt wird. Danach nichts mehr — Diskussion.
+  </aside>
+</section>
+
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/plugin/notes/notes.min.js"></script>
+<script>
+  var plugins = [];
+  if (window.RevealNotes) { plugins.push(RevealNotes); }
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    margin: 0,
+    center: false,
+    hash: false,
+    history: false,
+    respondToHashChanges: false,
+    slideNumber: 'c/t',
+    transition: 'slide',
+    transitionSpeed: 'fast',
+    controls: true,
+    progress: true,
+    plugins: plugins
+  });
+</script>
+</body>
+</html>
