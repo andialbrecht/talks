@@ -36,7 +36,7 @@
   box-sizing:border-box;
   display:flex;
   flex-direction:column;
-  justify-content:center;
+  justify-content:flex-start;
 }
 .reveal .slides section.top{ justify-content:flex-start; }
 
@@ -62,7 +62,7 @@
 /* Eyebrow: kodiert den Teil der Session, nicht Dekoration */
 .eyebrow{
   font-family:"JetBrains Mono",monospace;
-  font-size:.52em;
+  font-size:.68em;
   letter-spacing:.16em;
   text-transform:uppercase;
   color:var(--muted);
@@ -130,7 +130,7 @@
 .quad .ln{ display:block; white-space:pre; }
 .quad .cap{
   font-family:"JetBrains Mono",monospace;
-  font-size:.62em; color:var(--muted); line-height:1.4;
+  font-size:.68em; color:var(--muted); line-height:1.4;
 }
 
 /* Klassenkopf: Platzhalter wird zum echten Kopf, ohne Layoutsprung */
@@ -189,7 +189,7 @@
 }
 .rung .dist{
   font-family:"JetBrains Mono",monospace;
-  font-size:.58em; color:var(--muted); white-space:nowrap;
+  font-size:.66em; color:var(--muted); white-space:nowrap;
 }
 
 /* ---------- Drei gleichrangige Aussagen (Zwischenfazit) ---------- */
@@ -225,7 +225,7 @@
   grid-template-columns:auto 1fr;
   gap:.5em 1.6em;
   font-family:"JetBrains Mono",monospace;
-  font-size:.62em;
+  font-size:.7em;
   align-items:baseline;
 }
 .decisions .q{ color:var(--paper); white-space:nowrap; }
@@ -241,33 +241,15 @@
 }
 .verdict .cond{
   font-family:"JetBrains Mono",monospace;
-  font-size:.68em; color:var(--muted); white-space:nowrap;
+  font-size:.75em; color:var(--muted); white-space:nowrap;
 }
-.verdict .arrow{ color:var(--rule); font-size:.68em; }
+.verdict .arrow{ color:var(--rule); font-size:.75em; }
 .verdict .win{
   font-family:"Bricolage Grotesque","Inter Tight",sans-serif;
   font-weight:700; font-size:1.3em; letter-spacing:-.02em;
   color:var(--paper);
 }
 .verdict .win.turn{ color:var(--effect); }
-
-/* ---------- Zwischenfazit Teil 2: gleiche Entfernung, zwei Urteile ---------- */
-.verdicts{ display:flex; flex-direction:column; gap:1.7em; margin:1.3rem 0 0; }
-.bridge{
-  height:3px;
-  width:var(--d);
-  flex:0 0 auto;
-  border-radius:2px;
-  background:linear-gradient(90deg,var(--marker),var(--effect));
-}
-.vlabel{
-  font-family:"JetBrains Mono",monospace;
-  font-size:.6em;
-  color:var(--muted);
-  margin-top:.7em;
-  line-height:1.55;
-}
-.vlabel b{ color:var(--effect); font-weight:400; }
 
 /* ---------- Zweispalter ---------- */
 .cols{ display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:start; }
@@ -278,41 +260,15 @@
 .reveal li{ margin-bottom:.5em; line-height:1.4; }
 .reveal li::marker{ color:var(--rule); }
 
-/* ---------- Karten für Kriterien ---------- */
-.card{
-  border-left:2px solid var(--rule);
-  padding:.15em 0 .15em 1em;
-  margin-bottom:1em;
-  max-width:30em;
-}
-.card h3{ margin-bottom:.15em; }
-.card p{ margin:0; color:var(--muted); font-size:.86em; }
-
-/* ---------- Rechenblock ---------- */
-.calc{ display:flex; flex-direction:column; gap:1.1em; margin:.9rem 0 1.5rem; }
-.calc .f{
-  font-family:"JetBrains Mono",monospace;
-  font-size:1.05em;
-  color:var(--paper);
-  line-height:1.3;
-}
-.calc .note{
-  font-family:"JetBrains Mono",monospace;
-  font-size:.58em;
-  color:var(--muted);
-  margin-top:.5em;
-}
-.calc .op{ color:var(--muted); }
-
 /* ---------- Titel- und Schlussfolie ---------- */
 .kicker{
   font-family:"JetBrains Mono",monospace;
-  font-size:.5em; color:var(--marker);
+  font-size:.62em; color:var(--marker);
   letter-spacing:.14em; text-transform:uppercase; margin-bottom:1.4rem;
 }
 .byline{
   font-family:"JetBrains Mono",monospace;
-  font-size:.46em; color:var(--muted); margin-top:2rem;
+  font-size:.6em; color:var(--muted); margin-top:2rem;
 }
 .punch{
   font-family:"Bricolage Grotesque",sans-serif;
@@ -449,7 +405,7 @@
 
 <!-- 5 ────────────────────────────────────────── -->
 <section>
-  <div class="eyebrow"><b>Teil 1</b> — Zwischenfazit</div>
+  <div class="eyebrow"><b>Teil 1</b> — Die Frage</div>
   <div class="beats">
     <p>Die Zeile ist explizit. Jedes Token lesbar.</p>
     <p>Die Bedeutung steht trotzdem woanders.</p>
@@ -470,7 +426,7 @@
 
 <!-- 6 ── SIGNATURE ───────────────────────────── -->
 <section class="top">
-  <div class="eyebrow"><b>Teil 1</b> — Das Bild</div>
+  <div class="eyebrow"><b>Teil 1</b> — Die Antwort</div>
   <h2><span class="struck">Wo ist das „Woanders"?</span><br>Wie weit ist der <em>Marker</em> von der <strong>Wirkung</strong> entfernt?</h2>
   <div class="ladder">
     <div class="rung fragment">
@@ -620,47 +576,6 @@ class User(Model):
 
 <!-- 9 ────────────────────────────────────────── -->
 <section class="top">
-  <div class="eyebrow"><b>Teil 2</b> — Von Mechanismus zu Bedeutung</div>
-  <h2>Ab hier kommt kein Mechanismus mehr.<br><span style="color:var(--effect)">Ab hier kommen Entscheidungen.</span></h2>
-  <p class="dim" style="margin:1.1rem 0 .9rem;font-size:.85em">
-    Was unsere 24 Zeilen offen lassen:</p>
-  <div class="decisions">
-    <span class="q">nummer nie gesetzt</span>
-    <span class="a">Fehler beim Lesen? None? Default?</span>
-    <span class="q">age=True bei int</span>
-    <span class="a">bool ist int-Subklasse — erlauben oder ablehnen?</span>
-    <span class="q">zahl="5" bei int</span>
-    <span class="a">konvertieren oder zurückweisen?</span>
-    <span class="q">Zuweisung nach dem Konstruktor</span>
-    <span class="a">nochmal prüfen oder durchlassen?</span>
-    <span class="q">Unterklasse von User</span>
-    <span class="a">erbt sie die Felder? (unsere Version: nein)</span>
-    <span class="q">Objekt wieder rausschreiben</span>
-    <span class="a">welcher Typ kommt zurück?</span>
-  </div>
-  <p style="margin-top:1.3rem;max-width:34em">Erst die Summe dieser Antworten gibt<code class="codeline">nummer: str = ""</code>eine <strong>einheitliche Bedeutung</strong>.</p>
-  <aside class="notes">
-    Kein Vorwurf an den Raum — die Liste ist eine Einladung. Genau diese Fragen habt
-    ihr im Editor gerade produziert, ohne sie zu beantworten. Das ist normal, das ist
-    der Punkt.
-
-    Ebene 1: Für konsistentes Verhalten braucht es noch ein Vielfaches der 24 Zeilen.
-    Aber das sind keine Mechanismen mehr, das sind Entscheidungen.
-
-    Ebene 2: Was heißt hier eigentlich „konsistent"? Es heißt, dass die Implementierung
-    der Syntax EINE Bedeutungsebene gibt. Ein Antwortsatz auf diese Liste — und
-    dadurch bedeutet nummer: str = "" innerhalb dieser Bibliothek überall dasselbe.
-
-    Und damit zurück zu Folie 3: Die vier Kästen vom Anfang waren nicht vier
-    Mechanismen. Sie waren vier verschiedene Antwortsätze auf genau diese Liste.
-    Wenn du magst, hier kurz zurückblättern.
-
-    Überleitung zu Teil 3: Wer lernt so einen Antwortsatz — und wie oft lohnt sich das?
-  </aside>
-</section>
-
-<!-- 10 ───────────────────────────────────────── -->
-<section class="top">
   <div class="eyebrow"><b>Teil 2</b> — Der Mechanismus</div>
   <h2>Das andere Ende der Leiter</h2>
   <pre class="mid"><code><span class="mk">$ opentelemetry-instrument python app.py</span>
@@ -700,83 +615,72 @@ wrapt.wrap_function_wrapper(requests, "get", _traced)</code></pre>
   </aside>
 </section>
 
-<!-- 11 ── Zwischenfazit Teil 2 ────────────────── -->
+<!-- 10 ───────────────────────────────────────── -->
 <section class="top">
+  <div class="eyebrow"><b>Teil 2</b> — Von Mechanismus zu Bedeutung</div>
+  <h2>Ab hier kommt kein Mechanismus mehr.<br><span style="color:var(--effect)">Ab hier kommen Entscheidungen.</span></h2>
+  <p class="dim" style="margin:1.1rem 0 .9rem;font-size:.85em">
+    Was unsere 24 Zeilen offen lassen:</p>
+  <div class="decisions">
+    <span class="q">nummer nie gesetzt</span>
+    <span class="a">Fehler beim Lesen? None? Default?</span>
+    <span class="q">age=True bei int</span>
+    <span class="a">bool ist int-Subklasse — erlauben oder ablehnen?</span>
+    <span class="q">zahl="5" bei int</span>
+    <span class="a">konvertieren oder zurückweisen?</span>
+    <span class="q">Zuweisung nach dem Konstruktor</span>
+    <span class="a">nochmal prüfen oder durchlassen?</span>
+    <span class="q">Unterklasse von User</span>
+    <span class="a">erbt sie die Felder? (unsere Version: nein)</span>
+    <span class="q">Objekt wieder rausschreiben</span>
+    <span class="a">welcher Typ kommt zurück?</span>
+  </div>
+  <p style="margin-top:1.3rem;max-width:34em">Erst die Summe dieser Antworten gibt<code class="codeline">nummer: str = ""</code>eine <strong>einheitliche Bedeutung</strong>.</p>
+  <aside class="notes">
+    Kein Vorwurf an den Raum — die Liste ist eine Einladung. Genau diese Fragen habt
+    ihr im Editor gerade produziert, ohne sie zu beantworten. Das ist normal, das ist
+    der Punkt.
+
+    Ebene 1: Für konsistentes Verhalten braucht es noch ein Vielfaches der 24 Zeilen.
+    Aber das sind keine Mechanismen mehr, das sind Entscheidungen.
+
+    Ebene 2: Was heißt hier eigentlich „konsistent"? Es heißt, dass die Implementierung
+    der Syntax EINE Bedeutungsebene gibt. Ein Antwortsatz auf diese Liste — und
+    dadurch bedeutet nummer: str = "" innerhalb dieser Bibliothek überall dasselbe.
+
+    Und damit zurück zu Folie 3: Die vier Kästen vom Anfang waren nicht vier
+    Mechanismen. Sie waren vier verschiedene Antwortsätze auf genau diese Liste.
+    Wenn du magst, hier kurz zurückblättern.
+
+    Von hier direkt ins Zwischenfazit: Der Mechanismus ist damit abgehakt, ab jetzt
+    geht es nur noch um die Bedeutungsebene, die daraus entsteht.
+  </aside>
+</section>
+
+<!-- 11 ── Zwischenfazit Teil 2 ────────────────── -->
+<section>
   <div class="eyebrow"><b>Teil 2</b> — Zwischenfazit</div>
-  <h2>Dieselbe Entfernung. Zwei Urteile.</h2>
-  <p class="dim" style="font-size:.85em;margin-top:.4rem">
-    Aus 24 Zeilen wird ein Meta-Gebilde. Was dabei entsteht, ist keine Sammlung von
-    Funktionen — es ist eine Bedeutungsebene.</p>
-  <div class="verdicts">
-    <div>
-      <div class="track"><span class="chip m">Marker</span><span class="bridge" style="--d:300px"></span><span class="chip e">Wirkung</span></div>
-      <div class="vlabel">Bedeutungsebene konsistent und verlässlich<br><b>implizit gewinnt</b></div>
-    </div>
-    <div>
-      <div class="track"><span class="chip m">Marker</span><span class="gap" style="--d:300px"></span><span class="chip e">Wirkung</span></div>
-      <div class="vlabel">Bedeutungsebene lückenhaft oder überraschend<br><b>explizit gewinnt</b></div>
-    </div>
+  <div class="beats">
+    <p>Aus 24 Zeilen wird ein Meta-Gebilde. Schritt für Schritt, jeder einzeln plausibel.</p>
+    <p>Was dabei entsteht, ist keine Sammlung von Funktionen. Es ist eine Bedeutungsebene.</p>
+    <h2>Und erst sie entscheidet, ob Entfernung etwas kostet.</h2>
   </div>
   <aside class="notes">
-    Der wichtigste Zeigefinger der Session: Die Entfernung ist in beiden Zeilen GLEICH.
-    Nur das dazwischen unterscheidet sich. Sag das laut, sonst sieht es niemand.
+    Hier steigst du von der Python-Ebene ab. Descriptors, __init_subclass__, wrapt —
+    das war Handwerk und ist ab jetzt nicht mehr das Thema.
 
-    Damit korrigierst du auch Folie 6 rückwirkend: Entfernung allein war nie das
-    Problem. Entfernung mal Unzuverlässigkeit ist der Preis. Deshalb ist bei Pydantic
-    eine große Entfernung bezahlbar und bei einer eigenen Basisklasse schon eine kleine
-    teuer.
+    Der dritte Satz korrigiert Folie 6 rückwirkend, und das solltest du aussprechen:
+    Entfernung allein war nie das Problem. Die Leiter misst nur die eine Hälfte. Der
+    Preis ist Entfernung MAL Unzuverlässigkeit.
 
-    Und damit weg von der Python-Ebene. Descriptors, __init_subclass__, wrapt — das war
-    Handwerk. Ab hier geht es nur noch um die Bedeutungsebene, die daraus entsteht.
+    Deshalb ist bei Pydantic eine große Entfernung bezahlbar und bei einer eigenen
+    Basisklasse schon eine kleine teuer. Wenn du willst, hier kurz zu Folie 6
+    zurückblättern und auf die unterste Sprosse zeigen: OTEL hat maximale Entfernung
+    und trotzdem benutzt es jeder — weil die Bedeutungsebene trägt.
   </aside>
 </section>
 
 <!-- 12 ── Kernaussage ─────────────────────────── -->
-<section>
-  <div class="eyebrow"><b>Kernaussage</b></div>
-  <h2>„Explizit ist besser als implizit"<br>gilt, solange es keine verlässliche<br>Bedeutungsebene gibt.</h2>
-  <p class="lead" style="color:var(--effect);font-size:1.45em;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;letter-spacing:-.02em;margin-top:1.4rem">
-    Wo es eine gibt, gewinnt implizit.</p>
-  <p class="dim" style="margin-top:2.2rem;font-size:.85em">
-    Bleibt eine Frage: Wann lohnt es sich, selbst eine zu bauen?</p>
-  <aside class="notes">
-    Das ist der Talk. Wenn sie nur einen Satz mitnehmen, dann diesen.
-
-    Langsam. Erst die Überschrift, Pause, dann den ockerfarbenen Satz. Nicht erklären —
-    Folie 3 bis 11 waren die Erklärung.
-
-    Der Zen-Satz ist damit nicht widerlegt, sondern eingeordnet: Er ist die richtige
-    Voreinstellung für den Normalfall, in dem es keine verlässliche Bedeutungsebene
-    gibt. Genau deshalb hat der Titel ein Fragezeichen und kein Ausrufezeichen.
-
-    Die letzte graue Zeile ist die Überleitung. Teil 3 ist ab hier ein Addendum, kein
-    neuer Hauptteil — sag das ruhig, dann weiß der Raum, dass die Pointe schon gefallen
-    ist und die Diskussion offen steht.
-  </aside>
-</section>
-
-<!-- 13 ───────────────────────────────────────── -->
-<section>
-  <div class="eyebrow"><b>Teil 2</b> — Zwischenfazit</div>
-  <div class="beats">
-    <p>Aus 24 Zeilen wird ein Meta-Gebilde.</p>
-    <p>Zusammen hält es keine Technik, sondern eine konsistente Bedeutungsebene.</p>
-    <h2>Sie ist der Preis für die Entfernung.</h2>
-  </div>
-  <p class="dim" style="margin-top:1.6rem;max-width:32em">Pydantic darf weit weg vom
-  Attribut stehen — weil <code>nummer: str = ""</code> dort überall dasselbe bedeutet.</p>
-  <aside class="notes">
-    Hier den Fokus wegschieben von der Python-Ebene. Der Mechanismus war der einfache
-    Teil, und er wächst konsequent durchdacht zu etwas ziemlich Komplexem. Aber das
-    Komplexe ist nicht die Technik — es ist die Bedeutungsebene, die dabei entsteht.
-
-    Rückgriff auf Folie 6: Entfernung ist nicht per se schlecht. Sie ist teuer. Und
-    bezahlt wird sie mit Verlässlichkeit. Wer weit weg sitzt, muss dafür überall
-    dasselbe bedeuten.
-  </aside>
-</section>
-
-<!-- 12 ───────────────────────────────────────── -->
 <section>
   <div class="eyebrow"><b>Teil 2</b> — Kernaussage</div>
   <h2>Der Zen-Satz hat eine Bedingung.</h2>
@@ -809,68 +713,73 @@ wrapt.wrap_function_wrapper(requests, "get", _traced)</code></pre>
 <!-- 13 ───────────────────────────────────────── -->
 <section class="top">
   <div class="eyebrow"><b>Teil 3</b> — Wann macht man das</div>
-  <h2>Die Amortisationsrechnung</h2>
-  <div class="calc">
-    <div>
-      <div class="f">Kosten <span class="op">=</span> Lernaufwand <span class="op">×</span> Anzahl Leser</div>
-      <div class="note">einmalig pro Mensch — nicht pro Aufrufstelle</div>
-    </div>
-    <div>
-      <div class="f">Nutzen <span class="op">=</span> Ersparnis <span class="op">×</span> Anzahl Verwendungen</div>
-      <div class="note">skaliert mit der Größe eures Codes</div>
-    </div>
-  </div>
-  <p class="lead" style="color:var(--effect)">Die Rechnung geht auch für einen eigenen
-  Dialekt auf — wenn ihr ihn oft genug benutzt.</p>
-  <p class="dim">Der Unterschied steckt im <span style="color:var(--paper)">Lernaufwand</span>.
-  Wer Pydantic einmal verstanden hat, versteht es überall: in jedem Repo, jedem Blogpost,
-  jeder Firma.</p>
+  <h2>Der Mechanismus kostet einmal.<br><span style="color:var(--effect)">Die Bedeutungsebene kostet dauerhaft.</span></h2>
+  <p class="dim" style="margin:1.2rem 0 .8rem;font-size:.85em">
+    Was „verlässlich" im Alltag bedeutet:</p>
+  <ul style="max-width:30em">
+    <li>über Jahre konsistent bleiben, auch bei jedem neuen Sonderfall</li>
+    <li>Fehlermeldungen, die den Dialekt sprechen statt einen Stacktrace zu zeigen</li>
+    <li>Doku, die antwortet, bevor jemand fragen muss</li>
+    <li>jemand, der sie erklären kann — auch nächstes Jahr noch</li>
+  </ul>
+  <p class="lead" style="margin-top:1.4rem">Bei Pydantic teilen sich
+  <strong>Millionen</strong> diese Rechnung.</p>
   <aside class="notes">
-    Nimm den Einwand vorweg, er kommt sonst aus dem Raum: „Wenn ich meine Basisklasse
-    300-mal verwende, lohnt sie sich doch." Stimmt. Rechne es ruhig laut vor:
-    300 Verwendungen gegen vier Leser — selbst bei zwanzigfachem Lernaufwand steht
-    300 gegen 80. Der Hausdialekt gewinnt.
+    Bewusst keine Formel mehr. Vier abstrakte Größen ohne Einheiten sehen aus wie
+    Mathematik und laden zum Gegenrechnen ein — und dann verlierst du.
 
-    Deshalb steht auf dieser Folie NICHT „also entscheidet Reichweite". Das folgt aus
-    der Formel nicht. Wer das behauptet, wird zu Recht zerlegt.
+    Der Punkt: Teuer ist nicht das Bauen. Teuer ist das Verlässlich-Halten. Genau das
+    war Folie 12: implizit gewinnt nur, WENN die Bedeutungsebene trägt. Diese vier
+    Zeilen sind der Preis dafür, dass sie trägt.
 
-    Der Hebel ist eine einzelne Größe: der Lernaufwand pro Leser. Bei Pydantic ist der
-    für die meisten längst bezahlt, bevor sie euer Repo aufmachen. Bei eurem
-    BaseEntity ist er jedes Mal voll fällig.
+    Die Liste ist der ehrliche Vergleich, nicht der Mechanismus. Pydantic hat all das —
+    nicht weil es klüger gebaut ist, sondern weil sehr viele Leute sehr lange daran
+    bezahlt haben.
 
-    Genau das ist Folie 12. Hier nur die Rechnung sauber hinstellen und die Frage offen
-    lassen.
+    Der letzte Satz ist die Rampe zur nächsten Folie. Nach „Millionen" kurz Pause, dann
+    weiter.
   </aside>
 </section>
 
-<!-- 12 ───────────────────────────────────────── -->
+<!-- 12 ── Kernaussage ─────────────────────────── -->
 <section>
   <div class="eyebrow"><b>Teil 3</b> — Wann macht man das</div>
-  <h2>Und dann gibt es euer <code>BaseEntity</code>.</h2>
+  <h2>Und dann gibt es meine <code>BaseEntity</code>.</h2>
   <p>Gelesen: achtmal. Von vier Leuten. Zwei davon haben die Firma verlassen.</p>
-  <p class="dim">Gleiche Lesekosten wie Django. Keine Doku, kein Stack-Overflow-Treffer,
-  kein zweiter Muttersprachler.</p>
-  <p class="lead" style="margin-top:1rem"><strong>Gleiche Aufladung. Keine Amortisation.</strong></p>
+  <p class="dim">Dieselben Lesekosten wie Django. Keine Doku, kein
+  Stack-Overflow-Treffer, kein zweiter Muttersprachler.</p>
+  <p class="lead" style="margin-top:1.1rem"><strong>Dieselbe Bedeutungsebene.
+  Nur zahle ich sie allein.</strong></p>
+  <p class="lead fragment" style="margin-top:2rem;color:var(--marker)">Wer kennt es? ;-)</p>
   <aside class="notes">
-    Hier die Klappe halten. Ernsthaft — nach dem letzten Satz nichts sagen. Im Raum hat
-    das jeder schon gebaut, die Diskussion startet von selbst.
-    Wenn die Zeit knapp wird: Folie 13 überspringen und die Diskussion hier laufen lassen.
+    Erste Person, nicht zweite. Das ist ein Geständnis, kein Vorwurf — dann darf der
+    Raum mitlachen, statt sich zu verteidigen.
+
+    „Dieselbe Bedeutungsebene, nur zahle ich sie allein" bindet direkt an die vorige
+    Folie zurück: Bei Pydantic teilen sich Millionen die Rechnung, hier steht einer
+    allein dafür ein.
+
+    Dann die Frage einblenden und STEHEN LASSEN. Nicht nachlegen, nicht erklären.
+    Wer den Blick hebt, hat sowas gebaut. Hier startet die Diskussion von selbst.
+
+    Wenn die Zeit knapp wird: Diskussion hier laufen lassen, Folie 15 überspringen und
+    direkt auf die Schlussfolie.
   </aside>
 </section>
 
 <!-- 13 ───────────────────────────────────────── -->
 <section class="top">
   <div class="eyebrow"><b>Teil 3</b> — Wann macht man das</div>
-  <h2>Es gibt eine Gegenbewegung</h2>
-  <div class="cols" style="margin-top:.4rem">
-    <pre><code><span class="cm"># SQLAlchemy 1.x</span>
+  <h2>… und dann wird es doch wieder explizit</h2>
+  <div class="cols" style="margin-top:.6rem">
+    <pre class="mid"><code><span class="cm"># SQLAlchemy 1.x</span>
 class User(Base):
     name = Column(String)
 
 <span class="cm"># SQLAlchemy 2.0</span>
 class User(Base):
     name: <span class="mk">Mapped[str]</span></code></pre>
-    <pre><code><span class="cm"># Pydantic, nackt</span>
+    <pre class="mid"><code><span class="cm"># Pydantic, nackt</span>
 class User(BaseModel):
     age: int
 
@@ -878,28 +787,36 @@ class User(BaseModel):
 class User(BaseModel):
     age: int = <span class="mk">Field(ge=0)</span></code></pre>
   </div>
-  <p style="margin-top:1.2rem">Der Marker wandert zurück <em>ans Attribut</em>.</p>
-  <p class="lead"><strong>Rettung — oder nur mehr Zeremonie?</strong></p>
+  <p class="lead" style="margin-top:1.4rem">Der Marker wandert zurück
+  <em>ans Attribut</em>.</p>
   <aside class="notes">
-    Diskussionsöffner, keine These. Ehrliche Gegenposition, die kommen wird:
-    Mapped[str] ist auch nur ein Marker, den man kennen muss — er ist nur näher dran.
+    Keine These, nur eine Beobachtung. Die Bibliotheken selbst verkürzen die Entfernung
+    wieder — freiwillig, obwohl es mehr zu tippen ist.
+
+    Die ehrliche Gegenposition, die aus dem Raum kommen wird: Mapped[str] ist auch nur
+    ein Marker, den man kennen muss. Stimmt. Er ist nur näher dran.
+
+    Wenn die Zeit knapp ist: Diese Folie ist die erste, die du streichen kannst.
   </aside>
 </section>
 
 <!-- 14 ───────────────────────────────────────── -->
 <section>
-  <div class="eyebrow"><b>Teil 3</b> — Wann macht man das</div>
-  <div class="card">
-    <h3>Ein Dialekt lohnt sich, wenn …</h3>
-    <p style="color:var(--paper);font-size:1em;margin-top:.5em">
-      … er ein echtes <strong>Domänenkonzept</strong> kodiert,<br>
-      … das <strong>dreistellig oft</strong> vorkommt,<br>
-      … und in <strong>fünf Minuten an einer Stelle</strong> lernbar ist.</p>
-  </div>
-  <p class="dim">Alles andere ist eine Funktion, die sich als Sprache verkleidet hat.</p>
-  <div class="punch fragment" style="margin-top:1.6rem">Benutzt Pydantic.<br>Schreibt kein Pydantic.</div>
+  <p style="font-family:'JetBrains Mono',monospace;font-size:1.2em;color:var(--paper);margin:0;max-width:none">Explicit is better than implicit.</p>
+  <p style="font-family:'JetBrains Mono',monospace;font-size:.66em;color:var(--muted);margin-top:1.1em">Tim Peters, The Zen of Python — PEP 20</p>
+  <div class="punch" style="margin-top:3.2rem">Fragen · Diskussion · eure Erfahrungen</div>
   <aside class="notes">
-    Letzten Satz erst aufdecken, wenn er gesagt wird. Danach nichts mehr — Diskussion.
+    Diese Folie bleibt während der gesamten Diskussion stehen. Deshalb steht nichts
+    drauf, was man zweimal lesen muss.
+
+    Die Pointe ist auf Folie 12 gefallen. Hier nichts mehr zusammenfassen — das würde
+    sie nur abschwächen.
+
+    Falls du doch einen letzten Satz sagen willst, bevor du übergibst:
+    „Benutzt Pydantic. Schreibt kein Pydantic." Sagen, nicht zeigen.
+
+    Wenn niemand anfängt, hilft eine konkrete Einladung — zum Beispiel, wer im Raum
+    schon mal eine eigene Basisklasse gebaut hat und was daraus geworden ist.
   </aside>
 </section>
 
