@@ -516,11 +516,12 @@ class Field:
                 f"{self.typ.__name__} erwartet")
         setattr(obj, self.slot, value)</code></pre>
     <pre><code><span class="cm"># Basisklasse: verdrahtet Annotationen</span>
+import inspect
+
 class Model:
     def <span class="mk">__init_subclass__</span>(cls, **kw):
         super().__init_subclass__(**kw)
-        anns = cls.__dict__.get(
-            "__annotations__", {})
+        anns = inspect.get_annotations(cls)
         for name, typ in anns.items():
             field = Field(typ)
             <span class="ef">field.__set_name__(cls, name)</span>
@@ -558,9 +559,9 @@ class User(Model):
     5. field.__set_name__(cls, name) ergänzen. Erklären warum: Python ruft den Hook nur
        beim Bau des Klassenkörpers auf, hier existiert die Klasse längst.
 
-    Zweite Feinheit, nur wenn Zeit und Publikum warm sind:
-    cls.__dict__.get("__annotations__") statt cls.__annotations__, sonst erbst du die
-    Annotationen der Elternklasse.
+    Nicht ansprechen: inspect.get_annotations(cls) ist nur der versionsfeste Weg,
+    Annotationen zu lesen. Falls doch jemand fragt — auf 3.14 findet ein direkter
+    Griff nach cls.__dict__["__annotations__"] nichts mehr.
   </aside>
 </section>
 
