@@ -304,17 +304,12 @@
     <span class="mk">nummer = models.CharField(max_length=32)</span>
     <span class="mk">datum  = models.DateField()</span></code></pre>
   <aside class="notes">
-    NICHTS VORLESEN. Die Folie zeigt nur das Ding — die Geschichte kommt von dir.
-
-    Ein Azubi sitzt an einem Django-Model und versteht es nicht. Ich erkläre ihm
-    Querysets. Ich erkläre ihm Migrationen. Es hilft nichts, und mir ist nicht klar,
-    was er da gerade nicht versteht.
-
-    Bis mir dämmert: Er hat nicht das Framework nicht verstanden. Er hat nicht gesehen,
-    dass da überhaupt etwas zu verstehen ist. Für ihn waren das drei harmlose Zeilen.
-
-    Der Kontrapunkt ist, dass hinter mir währenddessen genau diese drei harmlosen
-    Zeilen stehen. Nicht wegklicken, bevor der Satz zu Ende ist.
+    <ul>
+      <li>Nichts vorlesen — Folie zeigt nur das Ding.</li>
+      <li>Azubi versteht Django-Model nicht. Querysets erklärt, Migrationen erklärt: hilft nicht.</li>
+      <li>Pointe: Er hat nicht gesehen, dass da überhaupt was zu verstehen ist.</li>
+      <li>Folie stehen lassen, bis der Satz zu Ende ist.</li>
+    </ul>
   </aside>
 </section>
 
@@ -325,8 +320,10 @@
   <p class="lead" style="color:var(--effect);margin-top:.2em">Außer ab der ersten Basisklasse.</p>
   <div class="byline">30 Minuten · Diskussion erwünscht · widersprecht früh</div>
   <aside class="notes">
-    Kurz: wer nutzt Pydantic, Django, SQLAlchemy? Hände hoch. Danach nie wieder auf
-    „Magie ist schlecht" einschwenken — darum geht es ausdrücklich nicht.
+    <ul>
+      <li>Handzeichen: wer nutzt Pydantic, Django, SQLAlchemy?</li>
+      <li>Nie auf „Magie ist schlecht“ einschwenken.</li>
+    </ul>
   </aside>
 </section>
 
@@ -358,19 +355,13 @@
 
   </div>
   <aside class="notes">
-    ZEITFRESSER — plane 4 Minuten, nicht 2. Erst raten lassen, bevor du die Köpfe
-    aufdeckst: Was passiert bei Zuweisung? Geteilt oder pro Instanz? Was kommt bei
-    Rechnung() heraus?
-
-    Wenn Profis danebenliegen: nicht triumphieren. Der Punkt ist, dass es ohne den
-    Klassenkopf schlicht nicht entscheidbar IST. Das ist kein Quiz, das ist ein Beweis.
-
-    Nachschlag, falls der Raum warm ist: Schreibt statt str mal
-        tags: list = []
-    Dann ist dieselbe Zeile in einem Fall ein geteilter Zustand über alle Instanzen,
-    in einem anderen ein ValueError schon bei der Klassendefinition
-    ("mutable default ... use default_factory"). Gleiche Zeile, und eine der vier
-    Varianten startet nicht mal.
+    <ul>
+      <li>4 Minuten, nicht 2.</li>
+      <li>Erst raten lassen: Zuweisung? Geteilt oder pro Instanz? Was liefert Rechnung()?</li>
+      <li>Space 1 = Klassenköpfe. Space 2 = Bedeutungen.</li>
+      <li>Nicht triumphieren: ohne Kopf ist es NICHT entscheidbar.</li>
+      <li>Nachschlag: tags: list = [] — einmal geteilter Zustand, einmal ValueError.</li>
+    </ul>
   </aside>
 </section>
 
@@ -389,17 +380,11 @@
   <p class="lead fragment" style="color:var(--effect);margin-top:1.4rem">
     Herausfinden könnt ihr es. Nur nicht durch Lesen.</p>
   <aside class="notes">
-    Der Punkt von Folie 3 war nicht „da fehlt Information". Alles steht da, jedes Token
-    ist lesbar. Die Information steht nur woanders — und wie weit woanders, das ist
-    gleich Folie 6.
-
-    Nebenbefund, wenn du ihn brauchst: drei Bibliotheken, drei völlig verschiedene
-    Introspektions-APIs. Selbst das Nachschauen spricht Dialekt.
-
-    Der Einwand, der kommen wird: „Meine IDE zeigt mir das doch." Antwort: Deine IDE
-    liest es auch nicht — PyCharm hat ein eigenes Pydantic-Plugin. Das Werkzeug musste
-    den Dialekt genauso lernen wie der Azubi. Das ist kein Gegenargument, das ist der
-    Beweis.
+    <ul>
+      <li>Alles lesbar. Steht nur woanders.</li>
+      <li>Drei Libs, drei Introspektions-APIs.</li>
+      <li>Einwand „meine IDE zeigt das“: PyCharm hat ein Pydantic-Plugin. Werkzeug musste den Dialekt auch lernen.</li>
+    </ul>
   </aside>
 </section>
 
@@ -412,15 +397,10 @@
     <h2>Wie weit ist das „Woanders" weg?</h2>
   </div>
   <aside class="notes">
-    Kurz durchatmen. Die zwei grauen Zeilen sind Wiederholung — nicht vorlesen, nur
-    stehen lassen, während du sie in einem Satz zusammenfasst.
-
-    Die Frage unten ist die Überleitung. „Woanders" ist ein Ort, aber nicht immer
-    derselbe: mal direkt daneben, mal in einem Paket, das ihr nie importiert habt.
-    Genau das misst die nächste Folie.
-
-    Anmerkung an dich: „Dialekt" kommt jetzt nicht mehr hier, sondern eröffnet Teil 3 —
-    da ist es ein Sprach-Argument und trägt die Amortisationsrechnung.
+    <ul>
+      <li>Graue Zeilen nicht vorlesen, nur zusammenfassen.</li>
+      <li>Die Frage unten ist die Überleitung.</li>
+    </ul>
   </aside>
 </section>
 
@@ -466,29 +446,13 @@
     </div>
   </div>
   <aside class="notes">
-    Der heimliche rote Faden der ganzen Session. Einzeln aufdecken, bei jeder Stufe
-    kurz Luft lassen.
-
-    Zur Überschrift: Die durchgestrichene Frage ist die von Folie 5 — „wo" ist die
-    naheliegende und die unbrauchbare Frage. Der Ort allein sagt nichts, die Strecke
-    dorthin ist das, was ihr im Alltag bezahlt.
-
-    Marker und Wirkung sind ab hier die beiden Farben des Decks: Cyan ist immer das,
-    was umschaltet, Ocker immer das, was dadurch anders bedeutet.
-
-    WICHTIG: Sprosse 2 und 3 sind derselbe Mechanismus — BaseModel IST eine Metaklasse
-    (ModelMetaclass), models.Model auch (ModelBase). Das steht bewusst auf der Folie.
-    Sag es selbst, bevor es jemand als Einwand bringt: Der Unterschied ist nicht der
-    Mechanismus, sondern ob der Marker sich als Marker zu erkennen gibt.
-
-    Genau das war der Azubi. Er hat den Marker gesehen. Er hat ihn nicht als Marker
-    gelesen.
-
-    Nicht ausweiten auf „Framework vs. selbstgebaut" — ob sich das Lernen lohnt, ist
-    die Amortisationsfrage und gehört in Teil 3.
-
-    Die letzte Zeile braucht keinen Kommentar — Code, den niemand im Raum geschrieben
-    hat, verändert zur Importzeit euer Verhalten.
+    <ul>
+      <li>Sprossen einzeln aufdecken, Luft lassen.</li>
+      <li>Durchgestrichene Frage = die von Folie 5.</li>
+      <li>Cyan = Marker, Ocker = Wirkung.</li>
+      <li>Sprosse 2+3 sind derselbe Mechanismus (BaseModel IST Metaklasse). Unterschied: erkennt man ihn als Marker?</li>
+      <li>Nicht auf „Framework vs. selbstgebaut“ ausweiten — das ist Teil 3.</li>
+    </ul>
   </aside>
 </section>
 
@@ -538,30 +502,12 @@ class User(Model):
     age: int</code></pre>
   </div>
   <aside class="notes">
-    DIESE FOLIE IST BACKUP. Sie ist absichtlich zu dicht — Blick zum Beamer,
-    "yo, das kann keiner lesen", Lacher abwarten. Dann einsammeln: genau das ist die
-    These. Zu viel Bedeutung auf zu wenig sichtbarer Fläche.
-
-    Danach rüber in den Editor. Wenn Beamer, Editor oder Nerven streiken: hierher
-    zurück, die Folie trägt es auch allein.
-
-    TIPPREIHENFOLGE fürs Live-Coding:
-    1. Field mit __init__ und __set__ (Validierung), noch ohne __set_name__.
-       Slot-Name erstmal hart als self.slot = "_wert" oder Ähnliches.
-    2. Model mit __init_subclass__: Annotationen lesen, Field setzen.
-    3. class User(Model) mit name: str — laufen lassen, freuen.
-    4. Jetzt __set_name__ einbauen und den Aufruf im __init_subclass__ WEGLASSEN.
-       Ergebnis:
-           AttributeError: 'Field' object has no attribute 'slot'
-       Und zwar erst bei der ersten Zuweisung, nicht bei der Klassendefinition.
-       Der Fehler tritt weit weg von seiner Ursache auf — das ist Folie 6 im Kleinen,
-       diesmal im Fehlerbild. Kurz stehen lassen, bevor du es reparierst.
-    5. field.__set_name__(cls, name) ergänzen. Erklären warum: Python ruft den Hook nur
-       beim Bau des Klassenkörpers auf, hier existiert die Klasse längst.
-
-    Nicht ansprechen: inspect.get_annotations(cls) ist nur der versionsfeste Weg,
-    Annotationen zu lesen. Falls doch jemand fragt — auf 3.14 findet ein direkter
-    Griff nach cls.__dict__["__annotations__"] nichts mehr.
+    <ul>
+      <li>BACKUP-FOLIE. Blick zum Beamer: „yo, das kann keiner lesen.“ Lacher einsammeln: genau das ist die These.</li>
+      <li>Dann in den Editor. Bei Panne hierher zurück.</li>
+      <li>Reihenfolge: Field (__init__, __set__) → Model.__init_subclass__ → class User → __set_name__-Aufruf WEGLASSEN → AttributeError bei erster Zuweisung → einbauen und erklären.</li>
+      <li>inspect.get_annotations nicht ansprechen. Falls Frage: auf 3.14 findet der Griff ins __dict__ nichts.</li>
+    </ul>
   </aside>
 </section>
 
@@ -571,7 +517,9 @@ class User(Model):
   <h1>Das war's.</h1>
   <p class="lead dim">24 Zeilen. Kein Hexenwerk.</p>
   <aside class="notes">
-    Kurz stehen lassen. Diese Folie ist eine Pause, kein Inhalt.
+    <ul>
+      <li>Pause, kein Inhalt. Kurz stehen lassen.</li>
+    </ul>
   </aside>
 </section>
 
@@ -595,24 +543,13 @@ wrapt.wrap_function_wrapper(requests, "get", _traced)</code></pre>
   Er ist aus dem Code <strong>in den Startbefehl</strong> gewandert …
   oder als Import an <span style="color:var(--paper)">irgendeiner</span> Stelle im Code.</p>
   <aside class="notes">
-    Atempause. Kurz halten, das ist eine Illustration, keine OTEL-Einführung.
-
-    WICHTIG, nachgeprüft: Ein installiertes Paket instrumentiert NICHTS. Ausgelöst wird
-    es durch den Startbefehl. opentelemetry-instrument setzt PYTHONPATH auf ein
-    Verzeichnis mit einer sitecustomize.py; die importiert Python beim Interpreterstart
-    von selbst, und darin steht nur initialize(). Erst das lädt die Instrumentoren über
-    Entry Points. Alternative wäre der explizite Weg:
-    RequestsInstrumentor().instrument().
-
-    Die wrapt-Verwendung ist ebenfalls nachgeprüft: wrap_function_wrapper(target, name,
-    wrapper), Wrapper-Signatur (wrapped, instance, args, kwargs). Danach ist
-    requests.get modulweit ersetzt, ohne dass die Aufrufstelle anders aussieht.
-
-    Falls jemand pingelig ist: args[0] setzt einen positionalen Aufruf voraus. Bei
-    requests.get(url="...") steckt die URL in kwargs. Bewusst vereinfacht.
-
-    Der Punkt: Der Marker ist nicht weg, er ist nur nicht mehr im Repo. Er steht im
-    Dockerfile, in der Systemd-Unit, im Procfile. Wer den Code liest, sieht ihn nie.
+    <ul>
+      <li>Atempause, kurz halten. Keine OTEL-Einführung.</li>
+      <li>Installation allein instrumentiert NICHTS. Auslöser ist der Startbefehl: PYTHONPATH → sitecustomize.py → initialize().</li>
+      <li>Expliziter Weg wäre RequestsInstrumentor().instrument().</li>
+      <li>args[0] gilt nur bei positionalem Aufruf. Bewusst vereinfacht.</li>
+      <li>Marker ist nicht weg, nur nicht im Repo: Dockerfile, Systemd-Unit, Procfile.</li>
+    </ul>
   </aside>
 </section>
 
@@ -638,23 +575,12 @@ wrapt.wrap_function_wrapper(requests, "get", _traced)</code></pre>
   </div>
   <p style="margin-top:1.3rem;max-width:34em">Erst die Summe dieser Antworten gibt<code class="codeline">nummer: str = ""</code>eine <strong>einheitliche Bedeutung</strong>.</p>
   <aside class="notes">
-    Kein Vorwurf an den Raum — die Liste ist eine Einladung. Genau diese Fragen habt
-    ihr im Editor gerade produziert, ohne sie zu beantworten. Das ist normal, das ist
-    der Punkt.
-
-    Ebene 1: Für konsistentes Verhalten braucht es noch ein Vielfaches der 24 Zeilen.
-    Aber das sind keine Mechanismen mehr, das sind Entscheidungen.
-
-    Ebene 2: Was heißt hier eigentlich „konsistent"? Es heißt, dass die Implementierung
-    der Syntax EINE Bedeutungsebene gibt. Ein Antwortsatz auf diese Liste — und
-    dadurch bedeutet nummer: str = "" innerhalb dieser Bibliothek überall dasselbe.
-
-    Und damit zurück zu Folie 3: Die vier Kästen vom Anfang waren nicht vier
-    Mechanismen. Sie waren vier verschiedene Antwortsätze auf genau diese Liste.
-    Wenn du magst, hier kurz zurückblättern.
-
-    Von hier direkt ins Zwischenfazit: Der Mechanismus ist damit abgehakt, ab jetzt
-    geht es nur noch um die Bedeutungsebene, die daraus entsteht.
+    <ul>
+      <li>Kein Vorwurf — die Liste ist eine Einladung. Die Fragen sind im Editor entstanden.</li>
+      <li>Ebene 1: braucht ein Vielfaches der 24 Zeilen, aber keine Mechanismen mehr. Entscheidungen.</li>
+      <li>Ebene 2: „konsistent“ heißt EINE Bedeutungsebene, ein Antwortsatz auf die Liste.</li>
+      <li>Zurück zu Folie 3: die vier Kästen waren vier Antwortsätze, keine vier Mechanismen.</li>
+    </ul>
   </aside>
 </section>
 
@@ -667,17 +593,11 @@ wrapt.wrap_function_wrapper(requests, "get", _traced)</code></pre>
     <h2>Und erst sie entscheidet, ob Entfernung etwas kostet.</h2>
   </div>
   <aside class="notes">
-    Hier steigst du von der Python-Ebene ab. Descriptors, __init_subclass__, wrapt —
-    das war Handwerk und ist ab jetzt nicht mehr das Thema.
-
-    Der dritte Satz korrigiert Folie 6 rückwirkend, und das solltest du aussprechen:
-    Entfernung allein war nie das Problem. Die Leiter misst nur die eine Hälfte. Der
-    Preis ist Entfernung MAL Unzuverlässigkeit.
-
-    Deshalb ist bei Pydantic eine große Entfernung bezahlbar und bei einer eigenen
-    Basisklasse schon eine kleine teuer. Wenn du willst, hier kurz zu Folie 6
-    zurückblättern und auf die unterste Sprosse zeigen: OTEL hat maximale Entfernung
-    und trotzdem benutzt es jeder — weil die Bedeutungsebene trägt.
+    <ul>
+      <li>Ab hier weg von der Python-Ebene.</li>
+      <li>Satz 3 aussprechen: Entfernung allein war nie das Problem. Entfernung MAL Unzuverlässigkeit.</li>
+      <li>Beleg: OTEL hat maximale Entfernung und trotzdem benutzt es jeder.</li>
+    </ul>
   </aside>
 </section>
 
@@ -696,18 +616,12 @@ wrapt.wrap_function_wrapper(requests, "get", _traced)</code></pre>
   <p class="dim" style="max-width:32em">Ohne verlässliche Bedeutungsebene hält nur
   Explizitheit den Code lesbar und wartbar. Mit ihr wird Explizitheit zu Lärm.</p>
   <aside class="notes">
-    DAS IST DIE KERNAUSSAGE DES TALKS. Langsam, und danach eine Pause aushalten.
-
-    Zurückbinden an den Titel von Folie 2: Das Fragezeichen war keine Koketterie. Der
-    Zen-Satz gilt — unter einer Bedingung. Fehlt die konsistente Bedeutungsebene, ist
-    explizit besser, weil sonst niemand den Code versteht oder wartet. Ist sie da und
-    verlässlich, gewinnt implizit, weil Explizitheit dann nur noch Wiederholung ist.
-
-    Wenn jemand widerspricht: gut. Das ist die Stelle, an der sich die Diskussion
-    lohnt, nicht bei den Mechanismen.
-
-    Überleitung zu Teil 3: Bleibt die Frage, wann sich so eine Ebene überhaupt bauen
-    lässt — und für wen. Teil 3 ist das Addendum dazu, nicht die Botschaft.
+    <ul>
+      <li>Das ist der Talk. Wenn nur ein Satz hängen bleibt, dieser.</li>
+      <li>Langsam. Erst die Überschrift, Pause, dann die beiden Bedingungen.</li>
+      <li>Zen nicht widerlegt, eingeordnet. Daher das Fragezeichen im Titel.</li>
+      <li>Teil 3 ist ab hier Addendum — ruhig sagen.</li>
+    </ul>
   </aside>
 </section>
 
@@ -726,19 +640,11 @@ wrapt.wrap_function_wrapper(requests, "get", _traced)</code></pre>
   <p class="lead" style="margin-top:1.4rem">Bei Pydantic teilen sich
   <strong>Millionen</strong> diese Rechnung.</p>
   <aside class="notes">
-    Bewusst keine Formel mehr. Vier abstrakte Größen ohne Einheiten sehen aus wie
-    Mathematik und laden zum Gegenrechnen ein — und dann verlierst du.
-
-    Der Punkt: Teuer ist nicht das Bauen. Teuer ist das Verlässlich-Halten. Genau das
-    war Folie 12: implizit gewinnt nur, WENN die Bedeutungsebene trägt. Diese vier
-    Zeilen sind der Preis dafür, dass sie trägt.
-
-    Die Liste ist der ehrliche Vergleich, nicht der Mechanismus. Pydantic hat all das —
-    nicht weil es klüger gebaut ist, sondern weil sehr viele Leute sehr lange daran
-    bezahlt haben.
-
-    Der letzte Satz ist die Rampe zur nächsten Folie. Nach „Millionen" kurz Pause, dann
-    weiter.
+    <ul>
+      <li>Teuer ist nicht das Bauen. Teuer ist das Verlässlich-Halten.</li>
+      <li>Pydantic hat das alles, weil viele Leute lange dafür bezahlt haben.</li>
+      <li>Nach „Millionen“ kurz Pause.</li>
+    </ul>
   </aside>
 </section>
 
@@ -753,18 +659,12 @@ wrapt.wrap_function_wrapper(requests, "get", _traced)</code></pre>
   Nur zahle ich sie allein.</strong></p>
   <p class="lead fragment" style="margin-top:2rem;color:var(--marker)">Wer kennt es? ;-)</p>
   <aside class="notes">
-    Erste Person, nicht zweite. Das ist ein Geständnis, kein Vorwurf — dann darf der
-    Raum mitlachen, statt sich zu verteidigen.
-
-    „Dieselbe Bedeutungsebene, nur zahle ich sie allein" bindet direkt an die vorige
-    Folie zurück: Bei Pydantic teilen sich Millionen die Rechnung, hier steht einer
-    allein dafür ein.
-
-    Dann die Frage einblenden und STEHEN LASSEN. Nicht nachlegen, nicht erklären.
-    Wer den Blick hebt, hat sowas gebaut. Hier startet die Diskussion von selbst.
-
-    Wenn die Zeit knapp wird: Diskussion hier laufen lassen, Folie 15 überspringen und
-    direkt auf die Schlussfolie.
+    <ul>
+      <li>Erste Person. Geständnis, kein Vorwurf.</li>
+      <li>Bindet an die vorige Folie: dort Millionen, hier einer allein.</li>
+      <li>Frage einblenden und STEHEN LASSEN. Nichts nachlegen.</li>
+      <li>Bei Zeitnot: Diskussion hier laufen lassen, Folie 15 überspringen.</li>
+    </ul>
   </aside>
 </section>
 
@@ -791,13 +691,11 @@ class User(BaseModel):
   <p class="lead" style="margin-top:1.4rem">Der Marker wandert zurück
   <em>ans Attribut</em>.</p>
   <aside class="notes">
-    Keine These, nur eine Beobachtung. Die Bibliotheken selbst verkürzen die Entfernung
-    wieder — freiwillig, obwohl es mehr zu tippen ist.
-
-    Die ehrliche Gegenposition, die aus dem Raum kommen wird: Mapped[str] ist auch nur
-    ein Marker, den man kennen muss. Stimmt. Er ist nur näher dran.
-
-    Wenn die Zeit knapp ist: Diese Folie ist die erste, die du streichen kannst.
+    <ul>
+      <li>Beobachtung, keine These.</li>
+      <li>Einwand: Mapped[str] ist auch nur ein Marker. Stimmt — er ist nur näher dran.</li>
+      <li>Erste Streichkandidatin.</li>
+    </ul>
   </aside>
 </section>
 
@@ -807,17 +705,12 @@ class User(BaseModel):
   <p style="font-family:'JetBrains Mono',monospace;font-size:.66em;color:var(--muted);margin-top:1.1em">Tim Peters, The Zen of Python — PEP 20</p>
   <div class="punch" style="margin-top:3.2rem">Fragen · Diskussion · eure Erfahrungen</div>
   <aside class="notes">
-    Diese Folie bleibt während der gesamten Diskussion stehen. Deshalb steht nichts
-    drauf, was man zweimal lesen muss.
-
-    Die Pointe ist auf Folie 12 gefallen. Hier nichts mehr zusammenfassen — das würde
-    sie nur abschwächen.
-
-    Falls du doch einen letzten Satz sagen willst, bevor du übergibst:
-    „Benutzt Pydantic. Schreibt kein Pydantic." Sagen, nicht zeigen.
-
-    Wenn niemand anfängt, hilft eine konkrete Einladung — zum Beispiel, wer im Raum
-    schon mal eine eigene Basisklasse gebaut hat und was daraus geworden ist.
+    <ul>
+      <li>Bleibt während der ganzen Diskussion stehen.</li>
+      <li>Nichts zusammenfassen — die Pointe ist auf Folie 12 gefallen.</li>
+      <li>Optionaler Schlusssatz zum Sagen, nicht zum Zeigen: „Benutzt Pydantic. Schreibt kein Pydantic.“</li>
+      <li>Anschub, falls niemand anfängt: Wer hat schon mal eine eigene Basisklasse gebaut?</li>
+    </ul>
   </aside>
 </section>
 
