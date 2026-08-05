@@ -7,6 +7,7 @@
   - langfuse
   - logfire
   - andere recherchieren
+  - OTEL
 - wenn man im pydantic-Umfeld bleibt: logfire
   - eine Zeile Code
   - propietär
