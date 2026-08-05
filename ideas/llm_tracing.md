@@ -8,6 +8,9 @@
   - logfire
   - andere recherchieren
   - OTEL
+	- Was ist überhaupt OTEL?
+	- Für was kann man es einsetzen?
+	- Wie hängen OTEL und LLM Tracing zusammen? Warum dann ein extra Tool statt eines Standard OTEL-Tools (hier auch kurze Übersicht über reine OTEL-Tools)
 - wenn man im pydantic-Umfeld bleibt: logfire
   - eine Zeile Code
   - propietär
